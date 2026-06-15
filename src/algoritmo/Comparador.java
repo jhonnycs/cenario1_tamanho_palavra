@@ -4,10 +4,13 @@ import entidades.Palavra;
 import estruturas.PilhaChar;
 
 public class Comparador {
-	private Palavra palavra1;
-	private Palavra palavra2;
+	private final Palavra palavra1;
+	private final Palavra palavra2;
 	
 	public Comparador(Palavra p1, Palavra p2) {
+		if (p1 == null || p2 == null) {
+			throw new IllegalArgumentException("As palavras comparadas nao podem ser nulas.");
+		}
 		this.palavra1 = p1;
 		this.palavra2 = p2;
 	}
@@ -20,7 +23,7 @@ public class Comparador {
 			p1.pop();
 			p2.pop();
 		}
-		boolean ambasPilhasVazias = p1.isEmpty() && p2.isEmpty();
-        return ambasPilhasVazias;
+
+		return p1.isEmpty() && p2.isEmpty();
     }
 }

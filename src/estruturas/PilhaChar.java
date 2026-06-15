@@ -12,6 +12,10 @@ public class PilhaChar {
     public PilhaChar(String texto) {
     	this();
 
+    	if (texto == null) {
+    		throw new IllegalArgumentException("O texto da pilha nao pode ser nulo.");
+    	}
+
     	for (char c: texto.toCharArray()) {
     		push(c);
     	}

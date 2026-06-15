@@ -1,9 +1,13 @@
 package entidades;
 
 public class Palavra {
-    private String texto;
+    private final String texto;
 
     public Palavra(String texto) {
+        if (texto == null) {
+            throw new IllegalArgumentException("A palavra nao pode ser nula.");
+        }
+
         this.texto = texto;
     }
     
