@@ -1,6 +1,6 @@
 package main;
 
-import comparacao.ComparadorPorTamanho;
+import comparacao.Comparador;
 import dominio.Palavra;
 
 public class Main {
@@ -8,13 +8,13 @@ public class Main {
 		Palavra primeiraPalavra = new Palavra("objeto");
 		Palavra segundaPalavra = new Palavra("humano");
 
-		Comparador comparadorLenght = new ComparadorPorTamanho();
-		Comparador comparadorPilha = new ComparadorPorPilha();
-		
+		Comparador comparadorPorTamanho = new Comparador.PorTamanho();
+		Comparador comparadorPorPilhaSimples = new Comparador.PorPilhaSimples();
+		Comparador comparadorPorRecursao = new Comparador.PorRecursao();
 
-		boolean possuemMesmoTamanho = comparador.comparar(primeiraPalavra, segundaPalavra);
-		boolean possuemMesmoTamanho = comparadorPilha.compararPilhaSimples(primeiraPalavra, segundaPalavra);
-		boolean possuemMesmoTamanho = comparadorPilha.compararPilhaDoidona(primeiraPalavra, segundaPalavra);
+		boolean resultadoPorTamanho = comparadorPorTamanho.comparar(primeiraPalavra, segundaPalavra);
+		boolean resultadoPorPilhaSimples = comparadorPorPilhaSimples.comparar(primeiraPalavra, segundaPalavra);
+		boolean resultadoPorRecursao = comparadorPorRecursao.comparar(primeiraPalavra, segundaPalavra);
 	}
 
 }
